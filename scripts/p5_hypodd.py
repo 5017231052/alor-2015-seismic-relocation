@@ -1,8 +1,8 @@
 """Relokasi double-difference HypoDD (Waldhauser & Ellsworth, 2000) untuk event kualitas A/B, data selisih waktu katalog (ph2dt)."""
 import os, sys, json, subprocess, numpy as np
 from obspy import UTCDateTime as U
-OUT = os.environ.get('OUT', '/home/claude/ws3/out'); DD = os.environ.get('DDBIN', '/home/claude/tools/HypoDD/src')
-W = os.environ.get('DDWORK', '/home/claude/ws3/hypodd'); os.makedirs(W, exist_ok=True)
+OUT = os.environ.get('OUT', 'hasil'); DD = os.environ.get('DDBIN', 'HypoDD/src')
+W = os.environ.get('DDWORK', 'hasil/hypodd'); os.makedirs(W, exist_ok=True)
 EV = [r for r in json.load(open(f'{OUT}/nll_events.json')) if r['quality'] in 'AB']
 VM = json.load(open(f'{OUT}/velmodel.json')); sta = json.load(open(f'{OUT}/stations.json'))
 wt = lambda p: 1.0 if p >= 0.8 else (0.5 if p >= 0.5 else 0.25)

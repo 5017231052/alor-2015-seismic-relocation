@@ -7,7 +7,7 @@ import nll
 from seis import read_raw, inv, PRE
 from obspy import UTCDateTime as U
 from obspy.geodetics import gps2dist_azimuth
-OUT = os.environ.get('OUT', '/home/claude/ws3/out'); WORK = os.environ.get('WORK', '/home/claude/ws3/nllwork')
+OUT = os.environ.get('OUT', 'hasil'); WORK = os.environ.get('WORK', 'hasil/nllwork')
 import shutil
 if not os.path.exists(f'{OUT}/nll_events_before_msS.json'): shutil.copy(f'{OUT}/nll_events.json', f'{OUT}/nll_events_before_msS.json')   # salinan sebelum mainshock diperbarui
 EV = json.load(open(f'{OUT}/nll_events_before_msS.json')); VM = json.load(open(f'{OUT}/velmodel.json')); STA = json.load(open(f'{OUT}/stations.json'))

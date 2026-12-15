@@ -3,7 +3,7 @@ import os, numpy as np
 from collections import OrderedDict
 from obspy import read, read_inventory, Stream, UTCDateTime as U
 from obspy.core.inventory.response import Response
-DATA = os.environ.get('DATA', '/home/claude/ws2/data')
+DATA = os.environ.get('DATA', 'data')
 PRE = (0.02, 0.04, 20, 24)
 _orig = Response.get_evalresp_response; _RC = {}
 def _cached(self, t_samp, nfft, output='VEL', start_stage=None, end_stage=None, **kw):

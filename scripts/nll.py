@@ -1,7 +1,7 @@
 """Pembungkus NonLinLoc (Vel2Grid, Grid2Time, NLLoc): tulis control file, jalankan, baca hasil .hyp."""
 import os, subprocess, re, numpy as np
 from obspy import UTCDateTime as U
-BIN = os.environ.get('NLLBIN', '/home/claude/tools/NonLinLoc/src/bin')
+BIN = os.environ.get('NLLBIN', 'NonLinLoc/bin')
 LAT0, LON0 = -8.9, 124.9          # pusat proyeksi (tengah jaringan)
 
 def run(cmd, cwd):

@@ -1,22 +1,22 @@
 import nbformat, re
-S = '/home/claude/ws2/scripts/'
+S = 'v2_alur_lama/'
 def clean(fn):
     s = open(S + fn).read()
     s = re.sub(r'^""".*?"""\n', '', s, flags=re.S)
-    s = s.replace("import sys, json, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')\n", '')
-    s = s.replace("import sys, json, csv, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')\n", '')
-    s = s.replace("import sys, json, glob, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')\n", '')
-    s = s.replace("import sys, json, csv; sys.path.insert(0, '/home/claude/ws2/scripts')\n", '')
+    s = s.replace("import sys, json, numpy as np; sys.path.insert(0, 'v2_alur_lama')\n", '')
+    s = s.replace("import sys, json, csv, numpy as np; sys.path.insert(0, 'v2_alur_lama')\n", '')
+    s = s.replace("import sys, json, glob, numpy as np; sys.path.insert(0, 'v2_alur_lama')\n", '')
+    s = s.replace("import sys, json, csv; sys.path.insert(0, 'v2_alur_lama')\n", '')
     s = s.replace('from lib import *\n', '')
-    s = s.replace("W = '/home/claude/ws2'; F = f'{W}/fig/'", "F = 'hasil/fig/'")
-    s = s.replace("W = '/home/claude/ws2'; O = f'{W}/deliver'; os.makedirs(O, exist_ok=True)", "O = 'hasil'")
-    s = s.replace("W = '/home/claude/ws2'\n", '')
+    s = s.replace("W = '.'; F = f'{W}/fig/'", "F = 'hasil/fig/'")
+    s = s.replace("W = '.'; O = f'{W}/deliver'; os.makedirs(O, exist_ok=True)", "O = 'hasil'")
+    s = s.replace("W = '.'\n", '')
     s = s.replace("f'{W}/out/", "f'hasil/").replace("f'{W}/cat/", "f'katalog_referensi/")
-    s = s.replace("'/home/claude/ws2/out/", "'hasil/")
+    s = s.replace("'hasil_v2/", "'hasil/")
     s = s.replace("matplotlib.use('Agg'); ", '').replace('plt.close()', 'plt.show()')
     s = s.replace("only = sys.argv[1:] or [", "only = [")
     return s.strip()
-lib = clean('lib.py').replace("os.environ.get('DATA_DIR', '/home/claude/ws2/data')", "'data'").replace("os.environ.get('TT_FILE', '/home/claude/ws2/out/tt_iasp91.npz')", "'hasil/tt_iasp91.npz'")
+lib = clean('lib.py').replace("os.environ.get('DATA_DIR', 'data')", "'data'").replace("os.environ.get('TT_FILE', 'hasil_v2/tt_iasp91.npz')", "'hasil/tt_iasp91.npz'")
 tt = clean('tt_table.py').replace("np.savez('out/tt_iasp91.npz'", "np.savez('hasil/tt_iasp91.npz'").replace("    print(z,flush=True)\n", "")
 M, Cd = nbformat.v4.new_markdown_cell, nbformat.v4.new_code_cell
 def guard(code, f):
@@ -130,4 +130,4 @@ M("""## Ringkasan
 * Semua output ada di folder `hasil/`."""),
 ]
 nb = nbformat.v4.new_notebook(cells=cells); nb.metadata['kernelspec'] = {'name': 'python3', 'display_name': 'Python 3', 'language': 'python'}
-nbformat.write(nb, '/home/claude/ws2/Deteksi_Event_Alor_2015.ipynb'); print(len(cells))
+nbformat.write(nb, 'v2_alur_lama/Deteksi_Event_v2.ipynb'); print(len(cells))

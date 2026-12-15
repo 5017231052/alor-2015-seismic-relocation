@@ -4,7 +4,7 @@ import os, sys, json, itertools, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nll
 from obspy import UTCDateTime as U
-OUT = os.environ.get('OUT', '/home/claude/ws3/out'); WORK = os.environ.get('WORK', '/home/claude/ws3/nllwork')
+OUT = os.environ.get('OUT', 'hasil'); WORK = os.environ.get('WORK', 'hasil/nllwork')
 
 def load_events():
     """event PyOcto + pick terasosiasi -> list dict(time, picks=[(sta, phase, time, prob)])"""

@@ -1,5 +1,5 @@
 """Semua gambar untuk PPT/laporan + statistik akhir."""
-import sys, json, glob, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')
+import sys, json, glob, numpy as np; sys.path.insert(0, 'v2_alur_lama')
 from lib import *
 from obspy.geodetics import gps2dist_azimuth
 from obspy.signal.trigger import recursive_sta_lta
@@ -8,7 +8,7 @@ from scipy.signal import welch
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as mdates
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 12, 'axes.titleweight': 'bold'})
 NAVY, YEL, BLUE, GRY, RED, ORG = '#233D80', '#F5B700', '#0077C8', '#8C8C8C', '#C0392B', '#E08E00'
-W = '/home/claude/ws2'; F = f'{W}/fig/'
+W = '.'; F = f'{W}/fig/'
 km = lambda a, b, c, d: gps2dist_azimuth(a, b, c, d)[0] / 1e3
 C = json.load(open(f'{W}/out/catalog_full.json')); EV = C['events']; REF = C['ref']; OFF = C['ml_offset']
 AB = [r for r in EV if r['quality'] in 'AB']; MS = [r for r in EV if r['event_id'] == C['mainshock']][0]

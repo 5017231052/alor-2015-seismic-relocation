@@ -1,5 +1,5 @@
 """QC, preprocessing BHZ, STA/LTA per stasiun, coincidence trigger (>=4 dari 10 stasiun)."""
-import sys, json, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')
+import sys, json, numpy as np; sys.path.insert(0, 'v2_alur_lama')
 from lib import *
 from obspy.signal.trigger import coincidence_trigger, recursive_sta_lta, trigger_onset
 STA_S, LTA_S, ON, OFF, NCO = 1.0, 20.0, 4.0, 1.5, 4
@@ -10,7 +10,7 @@ d = D0
 import time, os
 def _ready(day):
     if not os.environ.get('WAIT'): return True
-    log = open('/home/claude/ws2/out/dl.log').read() if os.path.exists('/home/claude/ws2/out/dl.log') else ''
+    log = open('hasil_v2/dl.log').read() if os.path.exists('hasil_v2/dl.log') else ''
     days = [day.strftime('%Y-%m-%d')] + ([(day + 86400).strftime('%Y-%m-%d')] if day + 86400 < T1 else [])
     return all(f'{s} {x} 200' in log for s in STAS for x in days)
 while d < D1:
@@ -38,14 +38,14 @@ while d < D1:
                                coinc=t['coincidence_sum'], cft_peak=round(float(np.mean(t['cft_peaks'])), 2)))
     print(d.date, len([e for e in events if e['time'][:10] == str(d.date)]), 'coincidence', flush=True)
     json.dump(dict(events=[e for e in events if e['time'][:10] == str(d.date)], single={k: [t for t in v if t[:10] == str(d.date)] for k, v in single.items()}),
-              open(f'/home/claude/ws2/out/s1_{d.strftime("%Y-%m-%d")}.json', 'w'))
+              open(f'hasil_v2/s1_{d.strftime("%Y-%m-%d")}.json', 'w'))
     d += 86400
 # gabungkan hasil harian (bisa dijalankan paralel per rentang hari)
 import glob
 events = []; single = {s: [] for s in STAS}
-for f in sorted(glob.glob('/home/claude/ws2/out/s1_*.json')):
+for f in sorted(glob.glob('hasil_v2/s1_*.json')):
     x = json.load(open(f)); events += x['events']
     for k, v in x['single'].items(): single[k] += v
-json.dump(events, open('/home/claude/ws2/out/coinc.json', 'w'), indent=1)
-json.dump(single, open('/home/claude/ws2/out/single_trig.json', 'w'))
+json.dump(events, open('hasil_v2/coinc.json', 'w'), indent=1)
+json.dump(single, open('hasil_v2/single_trig.json', 'w'))
 print('total coincidence events', len(events), {s: len(v) for s, v in single.items()})

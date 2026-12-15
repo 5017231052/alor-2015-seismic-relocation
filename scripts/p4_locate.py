@@ -3,7 +3,7 @@ import os, sys, json, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nll
 from p3_velmodel import nll_picks
-OUT = os.environ.get('OUT', '/home/claude/ws3/out'); WORK = os.environ.get('WORK', '/home/claude/ws3/nllwork')
+OUT = os.environ.get('OUT', 'hasil'); WORK = os.environ.get('WORK', 'hasil/nllwork')
 EV = json.load(open(f'{OUT}/events_assoc.json')); VM = json.load(open(f'{OUT}/velmodel.json')); sta = json.load(open(f'{OUT}/stations.json'))
 w = f'{WORK}/final'; os.makedirs(w, exist_ok=True)
 nll.build_times(w, VM['best']['layers'], VM['vpvs'], sta)

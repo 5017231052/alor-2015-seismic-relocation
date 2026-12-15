@@ -1,5 +1,5 @@
 """Picking P (AIC Z) & S (AIC horizontal, dipandu prediksi), lokasi grid search."""
-import sys, json, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')
+import sys, json, numpy as np; sys.path.insert(0, 'v2_alur_lama')
 from lib import *
 from obspy.signal.trigger import recursive_sta_lta, trigger_onset
 
@@ -61,7 +61,7 @@ def proc(e):
   except Exception as ex:
     return dict(e, status='error', err=str(ex)[:200])
 
-ev = json.load(open('/home/claude/ws2/out/coinc.json'))
+ev = json.load(open('hasil_v2/coinc.json'))
 if __name__ == '__main__':
     from multiprocessing import Pool
     out = []
@@ -69,6 +69,6 @@ if __name__ == '__main__':
         for n, rec in enumerate(pool.imap(proc, ev, chunksize=4)):
             out.append(rec)
             if n % 50 == 0: print(n, len(ev), rec.get('ot', '')[:19], rec.get('lat'), rec.get('lon'), rec.get('depth'), rec.get('rms'), rec.get('quality'), flush=True)
-    json.dump(out, open('/home/claude/ws2/out/events_located.json', 'w'), indent=1)
+    json.dump(out, open('hasil_v2/events_located.json', 'w'), indent=1)
     ok = [r for r in out if r['status'] == 'ok']
     print('located', len(ok), 'of', len(out), {q: sum(1 for r in ok if r['quality'] == q) for q in 'ABC'})

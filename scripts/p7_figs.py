@@ -7,7 +7,7 @@ from obspy.geodetics import gps2dist_azimuth
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as mdates
 plt.rcParams.update({'font.family': 'Liberation Sans', 'font.size': 12, 'axes.titleweight': 'bold'})
 NAVY, YEL, BLUE, GRY, RED, ORG, GRN = '#233D80', '#F5B700', '#0077C8', '#8C8C8C', '#C0392B', '#E08E00', '#2E8B57'
-OUT = os.environ.get('OUT', '/home/claude/ws3/out'); F = os.environ.get('FIG', '/home/claude/ws3/fig') + '/'; os.makedirs(F, exist_ok=True)
+OUT = os.environ.get('OUT', 'hasil'); F = os.environ.get('FIG', 'figures') + '/'; os.makedirs(F, exist_ok=True)
 km = lambda a, b, c, d: gps2dist_azimuth(a, b, c, d)[0] / 1e3
 C = json.load(open(f'{OUT}/catalog_final.json')); EV = C['events']; REF = C['ref']; OFF = C['ml_offset']
 S = json.load(open(f'{OUT}/stats.json')); VM = json.load(open(f'{OUT}/velmodel.json')); WD = json.load(open(f'{OUT}/wadati.json'))

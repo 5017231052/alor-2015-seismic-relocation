@@ -4,7 +4,7 @@ from obspy import UTCDateTime as U
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
-OUT = os.environ.get('OUT', '/home/claude/ws3/out'); O = os.environ.get('DELIVER', '/home/claude/ws3/deliver'); os.makedirs(O, exist_ok=True)
+OUT = os.environ.get('OUT', 'hasil'); O = os.environ.get('DELIVER', 'outputs'); os.makedirs(O, exist_ok=True)
 C = json.load(open(f'{OUT}/catalog_final.json')); EV = C['events']; S = json.load(open(f'{OUT}/stats.json'))
 STAS = list(json.load(open(f'{OUT}/stations.json')))
 T0, T1 = U('2015-10-28'), U('2015-11-11'); MS = [r for r in EV if r['event_id'] == C['mainshock']][0]; FS = [r for r in EV if r['event_id'] == C['foreshock']][0]

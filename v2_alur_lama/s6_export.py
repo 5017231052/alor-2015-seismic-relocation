@@ -1,10 +1,10 @@
 """Ekspor katalog: CSV + Excel."""
-import sys, json, csv; sys.path.insert(0, '/home/claude/ws2/scripts')
+import sys, json, csv; sys.path.insert(0, 'v2_alur_lama')
 from lib import *
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
-W = '/home/claude/ws2'; O = f'{W}/deliver'; os.makedirs(O, exist_ok=True)
+W = '.'; O = f'{W}/deliver'; os.makedirs(O, exist_ok=True)
 C = json.load(open(f'{W}/out/catalog_full.json')); EV = C['events']
 FORE = U(json.load(open(f'{W}/out/stats.json'))['fore_ot'])
 def rinci(r):
@@ -51,7 +51,7 @@ for wsx in (ws1, ws2):
 # ---- Ringkasan with formulas
 n = len(AB) + 1; col = {h: get_column_letter(i + 1) for i, h in enumerate(AB[0])}
 R = lambda h: f"Katalog_AB!${col[h]}$2:${col[h]}${n}"
-ws['A1'] = 'Katalog Event Hasil Deteksi — Jaringan YS (AusPass), 28 Oktober – 10 November 2015'; ws['A1'].font = Font(name='Arial', bold=True, size=14, color=NAVY)
+ws['A1'] = 'Katalog Event Hasil Deteksi, Jaringan YS (AusPass), 28 Oktober – 10 November 2015'; ws['A1'].font = Font(name='Arial', bold=True, size=14, color=NAVY)
 ws['A2'] = 'Stasiun: ' + ', '.join(STAS) + ' | Mainshock: Alor, 4 Nov 2015 03:44 UTC (Mw 6,5)'; ws['A2'].font = Font(name='Arial', italic=True, size=10)
 items = [('Jumlah event kualitas A/B', f'=COUNTA({R("event_id")})'),                                                   # B4
          ('  kualitas A', f'=COUNTIF({R("kualitas")},"A")'), ('  kualitas B', f'=COUNTIF({R("kualitas")},"B")'),         # B5, B6

@@ -1,14 +1,14 @@
 """Bangun notebook versi 3 dari skrip pipeline (isi sel = isi skrip yang benar-benar dijalankan)."""
 import nbformat, re
-S = '/home/claude/ws3/scripts/'
+S = 'scripts/'
 def clean(fn):
     s = open(S + fn).read()
     s = re.sub(r'^""".*?"""\n', '', s, flags=re.S)
     s = s.replace("sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\n", '')
-    s = s.replace("os.environ.get('OUT', '/home/claude/ws3/out')", "'hasil'").replace("os.environ.get('DATA', '/home/claude/ws2/data')", "'data'")
-    s = s.replace("os.environ.get('WORK', '/home/claude/ws3/nllwork')", "'hasil/nllwork'").replace("os.environ.get('DDWORK', '/home/claude/ws3/hypodd')", "'hasil/hypodd'")
-    s = s.replace("os.environ.get('DDBIN', '/home/claude/tools/HypoDD/src')", "HYPODD_SRC").replace("os.environ.get('CAT', '/home/claude/ws2/cat')", "'katalog_referensi'")
-    s = s.replace("os.environ.get('FIG', '/home/claude/ws3/fig') + '/'", "'hasil/fig/'").replace("os.environ.get('DELIVER', '/home/claude/ws3/deliver')", "'hasil'")
+    s = s.replace("os.environ.get('OUT', 'hasil')", "'hasil'").replace("os.environ.get('DATA', 'data')", "'data'")
+    s = s.replace("os.environ.get('WORK', 'hasil/nllwork')", "'hasil/nllwork'").replace("os.environ.get('DDWORK', 'hasil/hypodd')", "'hasil/hypodd'")
+    s = s.replace("os.environ.get('DDBIN', 'HypoDD/src')", "HYPODD_SRC").replace("os.environ.get('CAT', 'katalog_referensi')", "'katalog_referensi'")
+    s = s.replace("os.environ.get('FIG', 'figures') + '/'", "'hasil/fig/'").replace("os.environ.get('DELIVER', 'outputs')", "'hasil'")
     s = s.replace("matplotlib.use('Agg'); ", '').replace('plt.close()', 'plt.show()')
     s = s.replace("only = sys.argv[1:] or [", "only = [")
     s = s.replace("from seis import ", "# fungsi dari sel 'seis'\n# from seis import ").replace("import nll\n", "").replace("from p3_velmodel import nll_picks\n", "")
@@ -26,7 +26,7 @@ M, Cd = nbformat.v4.new_markdown_cell, nbformat.v4.new_code_cell
 def guard(code, f):
     body = '\n'.join(('    ' + l) if l.strip() else l for l in code.split('\n'))
     return f"if JALANKAN_ULANG or not os.path.exists('{f}'):\n{body}\nelse:\n    print('Menggunakan hasil tersimpan: {f} (set JALANKAN_ULANG = True untuk menghitung ulang)')"
-nll_lib = clean('nll.py').replace("BIN = os.environ.get('NLLBIN', '/home/claude/tools/NonLinLoc/src/bin')", "BIN = NLL_BIN")
+nll_lib = clean('nll.py').replace("BIN = os.environ.get('NLLBIN', 'NonLinLoc/bin')", "BIN = NLL_BIN")
 p3 = clean('p3_velmodel.py'); i = p3.index('if True:'); p3_fun, p3_main = p3[:i].strip(), p3[i:]
 cells = [
 M("""# Deteksi dan Relokasi Event Seismik 10 Stasiun: Gempa Alor 4 November 2015 (Mw 6,5)
@@ -86,7 +86,7 @@ inv0 = read_inventory('data/YS.xml')
 json.dump({s.code: (s.latitude, s.longitude, s.elevation) for s in inv0[0] if s.code in STA10}, open('hasil/stations.json', 'w'), indent=1)
 print(len(glob.glob('data/*.mseed')), 'file miniSEED')"""),
 M("## 1. Fungsi bersama\nBaca data harian, koreksi respons instrumen (respons di-cache), dan **ML Hutton & Boore (1987)** dari simulasi Wood-Anderson."),
-Cd(clean('seis.py').replace("os.environ.get('DATA', '/home/claude/ws2/data')", "'data'")),
+Cd(clean('seis.py').replace("os.environ.get('DATA', 'data')", "'data'")),
 M("""## 2. Picking PhaseNet
 PhaseNet (U-Net) mengeluarkan probabilitas P, S, dan noise untuk setiap sampel. Per stasiun per hari dibaca data dengan tambahan 120 s di kedua sisi agar pick di batas hari tidak hilang. Ambang probabilitas 0,3; probabilitas disimpan dan digunakan sebagai bobot pick di tahap lokasi."""),
 Cd(guard(clean('p1_phasenet.py'), 'hasil/picks_phasenet.csv')),
@@ -123,4 +123,4 @@ M("""## Ringkasan
 * Semua output ada di folder `hasil/`."""),
 ]
 nb = nbformat.v4.new_notebook(cells=cells); nb.metadata['kernelspec'] = {'name': 'python3', 'display_name': 'Python 3', 'language': 'python'}
-nbformat.write(nb, '/home/claude/ws3/Deteksi_Event_Alor_2015.ipynb'); print(len(cells))
+nbformat.write(nb, 'outputs/Deteksi_Event_Alor_2015.ipynb'); print(len(cells))

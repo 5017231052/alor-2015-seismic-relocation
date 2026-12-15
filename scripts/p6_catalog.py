@@ -3,7 +3,7 @@ offset ML, Mc dan b-value, laju sebelum/sesudah, foreshock, Omori di atas Mc."""
 import os, sys, json, csv, numpy as np
 from obspy import UTCDateTime as U
 from obspy.geodetics import gps2dist_azimuth
-OUT = os.environ.get('OUT', '/home/claude/ws3/out'); CAT = os.environ.get('CAT', '/home/claude/ws2/cat')
+OUT = os.environ.get('OUT', 'hasil'); CAT = os.environ.get('CAT', 'katalog_referensi')
 km = lambda a, b, c, d: gps2dist_azimuth(a, b, c, d)[0] / 1e3
 T0, T1 = U('2015-10-28'), U('2015-11-11'); MAIN_T = U('2015-11-04T03:44:15'); FORE_T = U('2015-11-03T21:25:00')
 sta = json.load(open(f'{OUT}/stations.json'))

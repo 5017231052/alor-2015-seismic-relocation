@@ -2,7 +2,7 @@
 import os, numpy as np
 from obspy import read, read_inventory, UTCDateTime as U, Stream
 
-DATA = os.environ.get('DATA_DIR', '/home/claude/ws2/data')
+DATA = os.environ.get('DATA_DIR', 'data')
 STAS = ['MTNG', 'ALRB', 'TL04', 'TL03', 'TL02', 'TL05', 'TL1B', 'MALK', 'NOMU', 'HADA']
 COORD = {}                                     # diisi dari StationXML (lihat _coords)
 T0, T1 = U('2015-10-28'), U('2015-11-11')
@@ -78,7 +78,7 @@ _TT = None
 def tt():
     global _TT
     if _TT is None:
-        f = np.load(os.environ.get('TT_FILE', '/home/claude/ws2/out/tt_iasp91.npz')); _TT = {k: f[k] for k in f}
+        f = np.load(os.environ.get('TT_FILE', 'hasil_v2/tt_iasp91.npz')); _TT = {k: f[k] for k in f}
     return _TT
 
 def tt_interp(phase, deg, z):

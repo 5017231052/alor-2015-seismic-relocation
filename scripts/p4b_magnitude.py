@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seis import ml_station
 from obspy import UTCDateTime as U
 VS = 3.6   # kecepatan S rata-rata kerak (km/s) untuk waktu S prediksi
-OUT = os.environ.get('OUT', '/home/claude/ws3/out')
+OUT = os.environ.get('OUT', 'hasil')
 
 def add_ml(r):
     mls = []

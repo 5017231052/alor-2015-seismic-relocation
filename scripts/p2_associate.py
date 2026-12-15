@@ -1,7 +1,7 @@
 """Asosiasi fase PyOcto: mengelompokkan pick PhaseNet dari 10 stasiun menjadi event."""
 import os, json, numpy as np, pandas as pd, pyocto
 from obspy import read_inventory, UTCDateTime as U
-DATA = os.environ.get('DATA', '/home/claude/ws2/data'); OUT = os.environ.get('OUT', '/home/claude/ws3/out')
+DATA = os.environ.get('DATA', 'data'); OUT = os.environ.get('OUT', 'hasil')
 STAS = ['MTNG', 'ALRB', 'TL04', 'TL03', 'TL02', 'TL05', 'TL1B', 'MALK', 'NOMU', 'HADA']
 inv = read_inventory(f'{DATA}/YS.xml')
 sta = pd.DataFrame([dict(id=s.code, latitude=s.latitude, longitude=s.longitude, elevation=s.elevation) for s in inv[0] if s.code in STAS]).drop_duplicates('id')

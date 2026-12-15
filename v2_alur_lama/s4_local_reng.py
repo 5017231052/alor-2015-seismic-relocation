@@ -1,8 +1,8 @@
 """Kandidat MEQ lokal Wae Sano: trigger RENG saja (tidak ikut coincidence) dengan S-P < 3 s."""
-import sys, json, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')
+import sys, json, numpy as np; sys.path.insert(0, 'v2_alur_lama')
 from lib import *
-single = json.load(open('/home/claude/ws2/out/single_trig.json'))['RENG']
-coinc = json.load(open('/home/claude/ws2/out/coinc.json'))
+single = json.load(open('hasil_v2/single_trig.json'))['RENG']
+coinc = json.load(open('hasil_v2/coinc.json'))
 ct = np.array([U(c['time']).timestamp for c in coinc])
 res = []
 d = T0
@@ -31,5 +31,5 @@ while d < T1:
                             snr=round(snr, 1), HV_P=round(hvp, 2), HV_S=round(hvs, 2), jump=round(jump, 2),
                             amp_um=round(float(np.abs(z[ip:ip + int(3 * sr)]).max() * 1e6), 3)))
     print(d.date, len(res), flush=True); d += 86400
-json.dump(res, open('/home/claude/ws2/out/local_reng.json', 'w'), indent=1)
+json.dump(res, open('hasil_v2/local_reng.json', 'w'), indent=1)
 print('kandidat lokal', len(res))

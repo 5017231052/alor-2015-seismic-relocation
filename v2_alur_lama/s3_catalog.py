@@ -1,9 +1,9 @@
 """Deduplikasi, kategori, pencocokan katalog referensi (ISC, USGS, GEOFON, GA), statistik."""
-import sys, json, csv, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')
+import sys, json, csv, numpy as np; sys.path.insert(0, 'v2_alur_lama')
 from lib import *
 from obspy.geodetics import gps2dist_azimuth
 km = lambda a, b, c, d: gps2dist_azimuth(a, b, c, d)[0] / 1e3
-W = '/home/claude/ws2'
+W = '.'
 loc = [r for r in json.load(open(f'{W}/out/events_located.json')) if r['status'] == 'ok']
 loc.sort(key=lambda r: r['ot'])
 # --- dedup: OT within 4 s and <40 km -> keep best (quality, nP+nS, rms)

@@ -2,9 +2,9 @@
 Residual P/S yang selalu bergeser ke satu arah di sebuah stasiun (struktur lokal di bawah stasiun
 atau selisih waktu jam digitizer) dihitung sebagai median residual event kualitas A/B,
 lalu waktu tiba dikoreksi dan semua event dilokasikan ulang. Diulang 2 iterasi."""
-import sys, json, shutil, numpy as np; sys.path.insert(0, '/home/claude/ws2/scripts')
+import sys, json, shutil, numpy as np; sys.path.insert(0, 'v2_alur_lama')
 from lib import *
-W = '/home/claude/ws2/out'
+W = 'hasil_v2'
 
 def quality(loc, nP, nS):
     return 'A' if (loc['rms'] <= 1.0 and nP + nS >= 7 and loc['erh_km'] <= 20) else ('B' if (loc['rms'] <= 2.0 and nP + nS >= 5) else 'C')

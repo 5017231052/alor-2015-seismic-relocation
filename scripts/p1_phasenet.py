@@ -2,7 +2,7 @@
 import os, sys, glob, csv, time, torch, seisbench.models as sbm
 from obspy import read, UTCDateTime as U
 torch.set_num_threads(2)
-DATA = os.environ.get('DATA', '/home/claude/ws2/data'); OUT = os.environ.get('OUT', '/home/claude/ws3/out')
+DATA = os.environ.get('DATA', 'data'); OUT = os.environ.get('OUT', 'hasil')
 STAS = ['MTNG', 'ALRB', 'TL04', 'TL03', 'TL02', 'TL05', 'TL1B', 'MALK', 'NOMU', 'HADA']
 T0 = U('2015-10-28'); NDAY = 14
 model = sbm.PhaseNet.from_pretrained('instance'); model.eval()

@@ -123,4 +123,4 @@ def png(path, dpi=300):
     plt.savefig(path, dpi=dpi, facecolor='white'); plt.close()
 
 if __name__ == '__main__':
-    drawio('/home/claude/ws3/flow/Diagram_Alir_Deteksi_Event.drawio'); png('/home/claude/ws3/fig/flowchart_v3.png'); print('ok')
+    drawio('flowchart/Diagram_Alir_Deteksi_Event.drawio'); png('flowchart/flowchart_v3.png'); print('ok')
