@@ -39,7 +39,93 @@ The scripts can also be run in order from the command line (`python scripts/p1_p
 
 The notebook and comments are in Indonesian.
 
-## Data and references
+## Data
 
-- Miller, M. S. (2014). Transitions in the Banda Arc–Australia continental collision [Data set]. FDSN. https://doi.org/10.7914/SN/YS_2014
-- Zhu & Beroza (2019) PhaseNet · Woollam et al. (2022) SeisBench · Münchmeyer (2024) PyOcto · Lomax et al. (2000) NonLinLoc · Waldhauser & Ellsworth (2000) HypoDD · Kissling et al. (1994) minimum 1D model · Nugroho et al. (2024) Rupture pattern of the 2015 Alor earthquake sequence, SRL 95(3)
+### Waveforms (`data/`)
+
+Continuous broadband records from the temporary **YS** network (Banda Arc experiment), distributed by AusPass under DOI [10.7914/SN/YS_2014](https://doi.org/10.7914/SN/YS_2014).
+
+| Item | Value |
+|---|---|
+| Period | 28 Oct 2015 00:00 to 11 Nov 2015 00:00 UTC (14 days) |
+| Stations | 10 (table below) |
+| Channels | `BHZ`, `BH1`, `BH2` (broadband, three components) |
+| Sampling rate | 50 Hz |
+| Format | miniSEED, one file per station per day: `data/YS.<STATION>_<YYYY-MM-DD>.mseed` |
+| Metadata | `data/YS.xml` (StationXML with coordinates and instrument responses) |
+| Size | 140 files, about 2.3 GB |
+
+| Station | Latitude | Longitude | Elevation (m) |
+|---|---|---|---|
+| ALRB | -8.2194 | 124.4115 | 69 |
+| HADA | -8.3722 | 123.5454 | 29 |
+| MALK | -9.5794 | 124.8743 | 50 |
+| MTNG | -8.2969 | 125.1025 | 108 |
+| NOMU | -9.5565 | 124.5051 | 361 |
+| TL02 | -8.9884 | 125.2080 | 271 |
+| TL03 | -8.6043 | 125.5572 | 692 |
+| TL04 | -8.2213 | 125.6065 | 12 |
+| TL05 | -8.9853 | 125.6598 | 502 |
+| TL1B | -9.2422 | 124.3567 | 77 |
+
+The Mw 6.5 Alor mainshock (4 Nov 2015 03:44 UTC) lies inside this network. The 4 Nov files contain it; on the horizontal channels of the nearest stations the record is clipped (about 1.6e7 counts), which is why the mainshock needs the targeted S-picking step (`scripts/p4c_mainshock_s.py`).
+
+To download the data again, use the AusPass FDSN service (`https://auspass.edu.au`, network `YS`) or set `DOWNLOAD = True` in the notebook.
+
+### Reference catalogs (`katalog_referensi/`)
+
+Used only for validation (epicentre and depth comparison, hit rate), never as input to detection or location. Search region: 11.5 to 6.0 °S, 121.5 to 128.5 °E, same time window as the waveforms.
+
+| File | Source | Format |
+|---|---|---|
+| `isc.txt` | International Seismological Centre, on-line bulletin | text |
+| `geofon.txt` | GEOFON, GFZ Potsdam | text |
+| `usgs.csv` | USGS ComCat (FDSN event service) | CSV |
+| `ga.txt` | Geoscience Australia | text |
+
+### Results (`hasil/`, `outputs/`)
+
+| File | Content |
+|---|---|
+| `outputs/*.xlsx` | Final catalog (relocated events with quality class, magnitude, matching), all located events, picks |
+| `outputs/*.zip` | Same tables as CSV |
+| `hasil/*.json`, `hasil/*.csv` | Intermediate results of every stage (picks, associated events, NonLinLoc locations, magnitudes, HypoDD) |
+| `outputs/Deteksi_Event_Alor_2015.ipynb` | Executed notebook with all figures |
+
+## Citation and data use
+
+Waveforms are open data from AusPass; if you reuse them, cite the network DOI below. The code in this repository is released under the MIT License (see `LICENSE`).
+
+## References
+
+**Data**
+
+- Miller, M. S. (2014). *Transitions in the Banda Arc-Australia continental collision* [Data set]. International Federation of Digital Seismograph Networks. https://doi.org/10.7914/SN/YS_2014
+- Miller, M. S., O'Driscoll, L. J., Roosmawati, N., Harris, C. W., Porritt, R. W., Widiyantoro, S., da Costa, L. T., Soares, E., Becker, T. W., & West, A. J. (2016). Banda arc experiment: transitions in the Banda arc-Australian continental collision. *Seismological Research Letters*, 87(6), 1417-1423.
+- International Seismological Centre. (2026). *On-line Bulletin*. https://doi.org/10.31905/D808B830
+- USGS. (2015). *M 6.5 - Alor, Indonesia, 2015-11-04 03:44:15 UTC: moment tensor (Mww)*. https://earthquake.usgs.gov/earthquakes/eventpage/us200041ty
+
+**Methods and software**
+
+- Zhu, W., & Beroza, G. C. (2019). PhaseNet: a deep-neural-network-based seismic arrival-time picking method. *Geophysical Journal International*, 216(1), 261-273.
+- Woollam, J., Muenchmeyer, J., Tilmann, F., Rietbrock, A., Lange, D., Bornstein, T., Diehl, T., Giunchi, C., Haslinger, F., Jozinovic, D., Michelini, A., Saul, J., & Soto, H. (2022). SeisBench: a toolbox for machine learning in seismology. *Seismological Research Letters*, 93(3), 1695-1709.
+- Michelini, A., Cianetti, S., Gaviano, S., Giunchi, C., Jozinovic, D., & Lauciani, V. (2021). INSTANCE, the Italian seismic dataset for machine learning. *Earth System Science Data*, 13, 5509-5544.
+- Muenchmeyer, J. (2024). PyOcto: a high-throughput seismic phase associator. *Seismica*, 3(1).
+- Wadati, K. (1933). On the travel time of earthquake waves. Part II. *Geophysical Magazine*, 7, 101-111.
+- Kissling, E., Ellsworth, W. L., Eberhart-Phillips, D., & Kradolfer, U. (1994). Initial reference models in local earthquake tomography. *Journal of Geophysical Research*, 99(B10), 19635-19646.
+- Lomax, A., Virieux, J., Volant, P., & Berge-Thierry, C. (2000). Probabilistic earthquake location in 3D and layered models. In C. H. Thurber & N. Rabinowitz (Eds.), *Advances in Seismic Event Location* (pp. 101-134). Kluwer.
+- Waldhauser, F., & Ellsworth, W. L. (2000). A double-difference earthquake location algorithm: method and application to the northern Hayward fault, California. *Bulletin of the Seismological Society of America*, 90(6), 1353-1368.
+- Waldhauser, F. (2001). hypoDD: a program to compute double-difference hypocenter locations. *U.S. Geological Survey Open-File Report 01-113*.
+- Hutton, L. K., & Boore, D. M. (1987). The ML scale in Southern California. *Bulletin of the Seismological Society of America*, 77(6), 2074-2094.
+- Krischer, L., Megies, T., Barsch, R., Beyreuther, M., Lecocq, T., Caudron, C., & Wassermann, J. (2015). ObsPy: a bridge for seismology into the scientific Python ecosystem. *Computational Science & Discovery*, 8, 014003.
+
+**Catalog statistics**
+
+- Wiemer, S., & Wyss, M. (2000). Minimum magnitude of completeness in earthquake catalogs: examples from Alaska, the western United States, and Japan. *Bulletin of the Seismological Society of America*, 90(4), 859-869.
+- Aki, K. (1965). Maximum likelihood estimate of b in the formula log N = a - bM and its confidence limits. *Bulletin of the Earthquake Research Institute*, 43, 237-239.
+- Ogata, Y. (1983). Estimation of the parameters in the modified Omori formula for aftershock frequencies by the maximum likelihood procedure. *Journal of Physics of the Earth*, 31, 115-124.
+- Utsu, T., Ogata, Y., & Matsu'ura, R. S. (1995). The centenary of the Omori formula for a decay law of aftershock activity. *Journal of Physics of the Earth*, 43, 1-33.
+
+**The Alor sequence**
+
+- Nugroho, H. A., Hejrani, B., Mousavi, S., & Miller, M. S. (2024). Rupture pattern of the 2015 Alor earthquake sequence, Indonesia. *Seismological Research Letters*, 95(3), 1632-1645. https://doi.org/10.1785/0220230185
