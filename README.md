@@ -25,10 +25,10 @@ A reproducible workflow that turns 14 days of continuous broadband waveforms int
 
 1. Python 3.10 or newer: `pip install obspy seisbench pyocto pyrocko numpy pandas scipy matplotlib cartopy openpyxl`
 2. Build NonLinLoc (https://github.com/alomax/NonLinLoc) and HypoDD 2.1b (https://github.com/fwaldhauser/HypoDD) with gfortran. For HypoDD set `MAXEVE` to 6500 in `hypoDD.inc` and `MEV` to 12000 in `ph2dt.inc`.
-3. Open `outputs/Deteksi_Event_Alor_2015.ipynb`, set `DOWNLOAD = True` (about 2.3 GB of miniSEED goes to `data/`) and point `NLL_BIN` and `HYPODD_SRC` to your builds.
+3. The waveforms are already in `data/` (140 day-long miniSEED files, about 2.3 GB, plus `YS.xml`). Open `outputs/Deteksi_Event_Alor_2015.ipynb`, keep `DOWNLOAD = False` and point `NLL_BIN` and `HYPODD_SRC` to your builds. Set `DOWNLOAD = True` only to fetch the data again from AusPass.
 4. Run all cells with `JALANKAN_ULANG = True` to recompute every stage (PhaseNet takes about 40 minutes on 2 CPU cores). With `False`, the notebook reuses the results in `hasil/`.
 
-The scripts can also be run in order from the command line (`python scripts/p1_phasenet.py` ...); set the environment variables `DATA`, `OUT`, `WORK`, `NLLBIN`, `DDBIN` and `DDWORK` to your own folders.
+The scripts can also be run in order from the command line (`python scripts/p1_phasenet.py` ...); the defaults point to `data/`, `hasil/` and `katalog_referensi/` in this repository; override them with the environment variables `DATA`, `OUT`, `WORK`, `NLLBIN`, `DDBIN` and `DDWORK`.
 
 ## Results (in `hasil/` and `outputs/`)
 
