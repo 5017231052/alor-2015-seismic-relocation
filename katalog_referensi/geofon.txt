@@ -1,0 +1,12 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName|EventType
+gfz2015vrzk|2015-11-05T16:24:14.23|-8.209|124.901|10.0|||GFZ|gfz2015vrzk|Mw|4.7||Timor Region|
+gfz2015vrrn|2015-11-05T12:24:57.3|-8.3|124.956|10.0|||GFZ|gfz2015vrrn|mb|4.54||Timor Region|
+gfz2015vpxz|2015-11-04T13:24:01.34|-8.238|124.997|10.0|||GFZ|gfz2015vpxz|mb|4.74||Timor Region|
+gfz2015vpnu|2015-11-04T08:14:59.61|-8.278|125.154|10.0|||GFZ|gfz2015vpnu|mb|4.96||Timor Region|
+gfz2015vpgm|2015-11-04T04:34:04.89|-8.279|125.162|10.0|||GFZ|gfz2015vpgm|mb|4.73||Timor Region|
+gfz2015vpev|2015-11-04T03:44:14.41|-8.287|124.938|17.0|||GFZ|gfz2015vpev|Mw|6.46||Timor Region|
+gfz2015vosi|2015-11-03T21:25:01.58|-8.324|125.021|14.0|||GFZ|gfz2015vosi|Mw|5.5||Timor Region|
+gfz2015vori|2015-11-03T20:54:44.64|-8.26|125.093|10.0|||GFZ|gfz2015vori|mb|4.81||Timor Region|
+gfz2015vney|2015-11-03T01:30:49.09|-9.848|124.937|10.0|||GFZ|gfz2015vney|mb|4.94||Timor Region|
+gfz2015vksh|2015-11-01T16:51:00.55|-8.216|125.102|10.0|||GFZ|gfz2015vksh|mb|4.59||Timor Region|
+gfz2015vhyu|2015-10-31T04:43:58.52|-9.221|124.101|87.6|||GFZ|gfz2015vhyu|Mw|5.03||Timor Region|

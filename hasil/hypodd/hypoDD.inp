@@ -1,0 +1,30 @@
+hypoDD_2
+*--- input
+
+dt.ct
+event.sel
+station.dat
+*--- output
+hypoDD.loc
+hypoDD.reloc
+hypoDD.sta
+hypoDD.res
+hypoDD.src
+*--- IDAT IPHA DIST
+    2     3     250
+*--- OBSCC OBSCT MINDIST MAXDIST MAXGAP
+     0     8     -999    -999    -999
+*--- ISTART ISOLV IAQ NSET
+    2      2     1     3
+*--- NITER WTCCP WTCCS WRCC WDCC WTCTP WTCTS WRCT WDCT DAMP
+  5   -9  -9  -9  -9   1.0  0.5  -9   -9   60
+  5   -9  -9  -9  -9   1.0  0.5   8   10   60
+  5   -9  -9  -9  -9   1.0  0.5   6    8   60
+*--- IMOD
+1
+0.00 12.00 35.00 -9
+5.60 6.30 8.00 -9
+1.738 1.738 1.738 -9
+*--- CID
+    0
+*--- ID

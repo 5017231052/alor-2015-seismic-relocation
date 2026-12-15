@@ -1,0 +1,5 @@
+data/
+*.mseed
+__pycache__/
+.ipynb_checkpoints/
+nllwork/

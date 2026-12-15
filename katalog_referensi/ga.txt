@@ -1,0 +1,6 @@
+#EventID|Time|Latitude|Longitude|Depth/km|Author|Catalog|Contributor|ContributorID|MagType|Magnitude|MagAuthor|EventLocationName|EventType
+smi:local/ga2015vuqhfu|2015-11-05T16:24:15.0000|-8.2523|124.8484|26.4428|GA (via ANU)||Geoscience Australia|smi:local/ga2015vuqhfu|mb|4.97||Timor Region.|earthquake
+smi:local/ga2015vsopby|2015-11-04T13:24:04.0000|-8.3866|124.9594|36.993|GA (via ANU)||Geoscience Australia|smi:local/ga2015vsopby|mb|4.91||Timor Region.|earthquake
+smi:local/ga2015vseirn|2015-11-04T08:14:55.0000|-8.398|124.6777|0.0|GA (via ANU)||Geoscience Australia|smi:local/ga2015vseirn|mb|5.08||Timor Region.|earthquake
+smi:local/ga2015vrvjkn|2015-11-04T03:44:13.0000|-8.3275|124.8975|0.0|GA (via ANU)||Geoscience Australia|smi:local/ga2015vrvjkn|Mwp|6.6||Timor Region.|earthquake
+smi:local/ga2015vriuqg|2015-11-03T21:25:00.0000|-8.3006|125.0105|0.0|GA (via ANU)||Geoscience Australia|smi:local/ga2015vriuqg|mb|5.57||Timor Region.|earthquake

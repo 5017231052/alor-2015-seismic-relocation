@@ -1,0 +1,5 @@
+* ph2dt.inp
+station.dat
+phase.dat
+*MINWGHT MAXDIST MAXSEP MAXNGH MINLNK MINOBS MAXOBS
+   0      250     10     10     8      8      40
